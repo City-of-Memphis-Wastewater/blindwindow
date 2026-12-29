@@ -1,4 +1,3 @@
-
 #!/usr/bin/env python3
 # src/blindwindow/gui.py
 
@@ -9,13 +8,13 @@ import logging
 import tkinter as tk
 from importlib.resources import files
 from tkinter import messagebox, ttk
-from maxson_gui_utils.tk_utils import center_window_on_primary
-from maxson_gui_utils.external_web_launch import launch_configured_website
 
 import pyhabitat
+from maxson_gui_utils.external_web_launch import launch_configured_website
+from maxson_gui_utils.tk_utils import center_window_on_primary
 
 from ._version import __version__
-from .context import APP_NAME, IMPORT_NAME, CONFIG_PATH
+from .context import APP_NAME, CONFIG_PATH, IMPORT_NAME
 
 logger = logging.getLogger(__name__)
 
@@ -29,7 +28,7 @@ class GuiApp:
     def __init__(self, root: tk.Tk):
         self.root = root
 
-        #self._initialize_theme()
+        # self._initialize_theme()
         self._configure_window()
         self._create_menubar()
         self._create_widgets()
@@ -37,9 +36,7 @@ class GuiApp:
     def _initialize_theme(self) -> None:
         """Initialize the application theme."""
 
-        theme_dir = files(
-            f"{IMPORT_NAME}.data.themes.forest"
-        )
+        theme_dir = files(f"{IMPORT_NAME}.data.themes.forest")
 
         self.root.tk.call(
             "source",
@@ -62,9 +59,7 @@ class GuiApp:
 
     def _configure_window(self) -> None:
         self.root.title(f"{APP_NAME} v{__version__}")
-        self.root.geometry(
-            f"{APP_WIDTH}x{APP_HEIGHT}"
-        )
+        self.root.geometry(f"{APP_WIDTH}x{APP_HEIGHT}")
         self.root.minsize(600, 400)
 
         self._set_icon()
@@ -72,14 +67,10 @@ class GuiApp:
     def _set_icon(self) -> None:
         """Set the application icon when available."""
         try:
-            icon_path = files(
-                f"{IMPORT_NAME}.data.icons"
-            ) / "water-green_256x256.png"
+            icon_path = files(f"{IMPORT_NAME}.data.icons") / "water-green_256x256.png"
 
             if icon_path.is_file():
-                self.icon_img = tk.PhotoImage(
-                    file=str(icon_path)
-                )
+                self.icon_img = tk.PhotoImage(file=str(icon_path))
                 self.root.iconphoto(
                     True,
                     self.icon_img,
@@ -114,10 +105,13 @@ class GuiApp:
         tools_menu = tk.Menu(menubar, tearoff=0)
         menubar.add_cascade(label="Tools", menu=tools_menu)
 
-        tools_menu.add_command(label="Show Filled Files ", command=lambda: self._show_target_files_in_system_explorer())
-        tools_menu.add_command(label="Launch Configured Website ", command=lambda: self._launch_configured_website())
+        tools_menu.add_command(
+            label="Show Filled Files ", command=lambda: self._show_target_files_in_system_explorer()
+        )
+        tools_menu.add_command(
+            label="Launch Configured Website ", command=lambda: self._launch_configured_website()
+        )
 
-        
         options.add_separator()
 
         options.add_command(
@@ -156,13 +150,13 @@ class GuiApp:
         """
         try:
             target_dir = APP_DIR
-            pyhabitat.show_system_explorer(path = target_dir)
+            pyhabitat.show_system_explorer(path=target_dir)
         except Exception as e:
             # The GUI catches the error to show a user-friendly popup
             messagebox.showerror("Error", f"Could not open system explorer: {e}")
 
     def _launch_configured_website(self):
-        launch_configured_website(path = CONFIG_PATH)
+        launch_configured_website(path=CONFIG_PATH)
 
 
 def apply_windows_taskbar_icon() -> None:
@@ -172,14 +166,9 @@ def apply_windows_taskbar_icon() -> None:
         return
 
     try:
-        app_id = (
-            f"CityOfMemphisWastewater."
-            f"{APP_NAME}.Application"
-        )
+        app_id = f"CityOfMemphisWastewater." f"{APP_NAME}.Application"
 
-        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(
-            app_id
-        )
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(app_id)
     except Exception:
         logger.debug(
             "Unable to set Windows taskbar identity",
@@ -198,7 +187,7 @@ def start_gui(time_auto_close=None) -> None:
     logger.debug("Starting %s", APP_NAME)
 
     try:
-        #app = GuiApp(root)
+        # app = GuiApp(root)
         GuiApp(root)
     except Exception:
         logger.exception("GUI startup failed")

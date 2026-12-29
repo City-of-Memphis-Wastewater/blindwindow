@@ -2,11 +2,11 @@
 # src/maxson_gui_utils/__init__.py
 from __future__ import annotations
 
-#from ._version import __version__
+# from ._version import __version__
 
 # 1. Clean public-facing mapping
 __all__ = [
-    #"__version__",
+    # "__version__",
     "Console",
     "TeeStream",
     "GuiStream",
@@ -22,30 +22,37 @@ def __getattr__(name: str):
 
     if name == "Console":
         from .console import Console
+
         return Console
 
     if name == "GuiStream":
         from .streams import GuiStream
+
         return GuiStream
 
     if name == "TeeStream":
         from .streams import TeeStream
+
         return TeeStream
 
     if name == "install_stream_wrappers":
         from .streams import install_stream_wrappers
+
         return install_stream_wrappers
 
     if name == "get_spool_path":
         from .spool import get_spool_path
+
         return get_spool_path
 
     if name == "BlindWindow":
         from .blindwindow import BlindWindow
+
         return BlindWindow
 
     if name == "launch_blindwindow":
         from .launcher import launch_blindwindow
+
         return launch_blindwindow
 
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

@@ -6,6 +6,7 @@ from __future__ import annotations
 import logging
 import sys
 from typing import Any, Optional
+
 import pyhabitat
 from rich.console import Console as RichConsole
 
@@ -44,6 +45,7 @@ def Console(
     resolved_tag = tag if tag is not None else ("stderr" if stderr else "stdout")
     if tee_sys is None:
         tee_sys = determine_tee_sys()
+
     def _debug_dispatch(text: str, tag: str = resolved_tag) -> None:
         if debug_stream:
             logger.debug(f"[Stream Dispatch] tag={tag} | bytes={len(text)} | text={text!r}")
@@ -73,6 +75,7 @@ def Console(
         stderr=stderr,
         **kwargs,
     )
+
 
 def determine_tee_sys():
     if pyhabitat.is_msix():

@@ -76,7 +76,12 @@ def write_record(
 
     target_path = Path(spool_path) if spool_path else get_spool_path()
 
-    logger.debug("[Spool] Preparing record write | tag=%s | text_len=%d | path=%s", tag, len(text), target_path)
+    logger.debug(
+        "[Spool] Preparing record write | tag=%s | text_len=%d | path=%s",
+        tag,
+        len(text),
+        target_path,
+    )
 
     payload = json.dumps(
         {"text": text, "tag": tag},
@@ -120,7 +125,11 @@ def decode_records_partial(
         offset += _FRAME_HEADER.size
 
         if len(data) - offset < length:
-            logger.debug("[Spool] Partial payload buffered: need %d bytes, have %d bytes.", length, len(data) - offset)
+            logger.debug(
+                "[Spool] Partial payload buffered: need %d bytes, have %d bytes.",
+                length,
+                len(data) - offset,
+            )
             return records, frame_start
 
         payload = data[offset : offset + length]

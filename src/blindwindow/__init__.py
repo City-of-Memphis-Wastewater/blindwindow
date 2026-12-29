@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
 # src/blindwindow/__init__.py
 from __future__ import annotations
+
 import os
 
+from . import core  # Explicitly expose core subpackage
 from ._version import __version__
 from .core import *  # Import all public symbols from core
-from . import core   # Explicitly expose core subpackage
 
 # 1. Clean public-facing mapping
 __all__ = [
     "__version__",
     "__gui_easteregg_enabled__",
     "core",
-    *core.__all__,   # Spread core's exported symbols into top-level __all__
+    *core.__all__,  # Spread core's exported symbols into top-level __all__
 ]
 
 
@@ -33,14 +34,10 @@ def __getattr__(name: str):
     if name == "start_gui":
 
         def _missing_gui():
-            raise RuntimeError(
-                "start_gui requires pyhabitat and a Tkinter-capable environment"
-            )
+            raise RuntimeError("start_gui requires pyhabitat and a Tkinter-capable environment")
 
         _missing_gui.__name__ = "start_gui"
-        _missing_gui.__doc__ = (
-            "GUI support is unavailable in this environment."
-        )
+        _missing_gui.__doc__ = "GUI support is unavailable in this environment."
 
         if _check_easteregg_env():
             try:

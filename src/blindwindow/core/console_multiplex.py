@@ -1,17 +1,18 @@
 # src/blindwindow/core/console_multiplex.py
 
 from __future__ import annotations
-from enum import Enum
-import sys
-from typing import Any, Tuple, Optional, Set, List
 
-RichConsole=None
+import sys
+from enum import Enum
+from typing import Any, List, Optional, Set, Tuple
+
+RichConsole = None
 try:
     from rich.console import Console as RichConsole
 except ImportError:
     pass
 
-BlindwindowConsole=None
+BlindwindowConsole = None
 try:
     from blindwindow.core import Console as BlindwindowConsole
 except ImportError:
@@ -20,6 +21,7 @@ except ImportError:
 
 class DummyConsole:
     """Fallback console when neither Rich nor BlindWindow is present."""
+
     def print(self, *args: Any, **kwargs: Any) -> None:
         file = sys.stderr if kwargs.get("stderr") else sys.stdout
         print(*args, file=file)
@@ -27,7 +29,8 @@ class DummyConsole:
     def log(self, *args: Any, **kwargs: Any) -> None:
         self.print(*args, **kwargs)
 
-def _console_typing()->type:
+
+def _console_typing() -> type:
     if BlindwindowConsole:
         return BlindwindowConsole
     elif RichConsole:
@@ -35,29 +38,35 @@ def _console_typing()->type:
     else:
         return DummyConsole
 
+
 ConsoleTypeDynamic = _console_typing()
+
 
 class ConsoleMultiplex(str, Enum):
     RICH = "rich"
     BW = "blindwindow"
     NONE = "none"
 
+
 def detect_available_consoles() -> List[ConsoleMultiplex]:
     available = []
     try:
         import blindwindow.core  # noqa: F401
+
         available.append(ConsoleMultiplex.BW)
     except ImportError:
         pass
 
     try:
         import rich.console  # noqa: F401
+
         available.append(ConsoleMultiplex.RICH)
     except ImportError:
         pass
 
     available.append(ConsoleMultiplex.NONE)
     return available
+
 
 def resolve_multiplex_selection(
     force: Optional[ConsoleMultiplex] = None,
@@ -87,12 +96,13 @@ def resolve_multiplex_selection(
     # 4. Safe fallback
     return ConsoleMultiplex.NONE
 
+
 def get_consoles(
     force: Optional[ConsoleMultiplex] = None,
     avoid: Optional[Set[ConsoleMultiplex]] = None,
     order: Optional[List[ConsoleMultiplex]] = None,
-#) -> Tuple[Any, Any]:
-) -> tuple[ConsoleTypeDynamic,ConsoleTypeDynamic]:
+    # ) -> Tuple[Any, Any]:
+) -> tuple[ConsoleTypeDynamic, ConsoleTypeDynamic]:
     """
     Returns (console_stderr, console_stdout) based on installed packages
     and user preference flags.
@@ -101,10 +111,12 @@ def get_consoles(
 
     if selected == ConsoleMultiplex.BW:
         from blindwindow.core import Console
+
         return Console(stderr=True, tee_sys=True), Console(stderr=False, tee_sys=True)
 
     elif selected == ConsoleMultiplex.RICH:
         from rich.console import Console
+
         return Console(stderr=True), Console(stderr=False)
 
     else:

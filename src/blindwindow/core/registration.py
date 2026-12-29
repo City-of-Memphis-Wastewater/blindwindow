@@ -121,7 +121,9 @@ def start_spool_listener(
     _STOP_EVENT.clear()
     target_path = Path(spool_path) if spool_path else get_spool_path()
 
-    logger.info("[SpoolListener] Starting background spool listener thread on target: %s", target_path)
+    logger.info(
+        "[SpoolListener] Starting background spool listener thread on target: %s", target_path
+    )
 
     thread = threading.Thread(
         target=_listen_spool,
@@ -166,13 +168,17 @@ def _listen_spool(
                 chunk = spool.read()
 
             if chunk:
-                logger.debug("[SpoolListener] Read chunk of %d bytes from offset %d", len(chunk), offset)
+                logger.debug(
+                    "[SpoolListener] Read chunk of %d bytes from offset %d", len(chunk), offset
+                )
                 pending += chunk
 
                 records, consumed = decode_records_partial(pending)
 
                 if records:
-                    logger.debug("[SpoolListener] Decoded %d record(s) from spool chunk.", len(records))
+                    logger.debug(
+                        "[SpoolListener] Decoded %d record(s) from spool chunk.", len(records)
+                    )
 
                 for record in records:
                     callback(
@@ -183,7 +189,9 @@ def _listen_spool(
                 if consumed:
                     pending = pending[consumed:]
                     offset += consumed
-                    logger.debug("[SpoolListener] Consumed %d bytes, new offset is %d", consumed, offset)
+                    logger.debug(
+                        "[SpoolListener] Consumed %d bytes, new offset is %d", consumed, offset
+                    )
 
             _STOP_EVENT.wait(0.1)
 

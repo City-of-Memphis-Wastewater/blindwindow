@@ -10,7 +10,6 @@ from pathlib import Path
 
 from .context import APP_NAME, LOG_FILE_PATH
 
-
 # -----
 # Constants
 # -----
@@ -24,6 +23,7 @@ FILE_LOG_BACKUP_COUNT = 3
 # Logger Access
 # -----
 
+
 def get_logger(name: str | None = None) -> logging.Logger:
     """Return the package logger or a sub-logger under its namespace."""
     target_name = name or "blindwindow"
@@ -33,6 +33,7 @@ def get_logger(name: str | None = None) -> logging.Logger:
 # -----
 # Formatters
 # -----
+
 
 def _file_formatter() -> logging.Formatter:
     """Return the formatter used for persistent file logging."""
@@ -61,6 +62,7 @@ def _console_formatter(
 # Handlers
 # -----
 
+
 def setup_file_logging() -> logging.Handler | None:
     """Create the persistent application log handler safely."""
     if LOG_FILE_PATH is None:
@@ -87,6 +89,7 @@ def setup_file_logging() -> logging.Handler | None:
 # -----
 # Configurations
 # -----
+
 
 def configure_logging_for_application(
     debug: bool = False,
@@ -118,9 +121,7 @@ def configure_logging_for_application(
 
     console_handler = logging.StreamHandler(sys.stderr)
     console_handler.setLevel(console_level)
-    console_handler.setFormatter(
-        _console_formatter(debug=debug, verbose=verbose)
-    )
+    console_handler.setFormatter(_console_formatter(debug=debug, verbose=verbose))
     logger.addHandler(console_handler)
 
     logger.debug("Application logging configured for %s.", APP_NAME)
@@ -169,6 +170,7 @@ def configure_logging_all_debug() -> None:
 # -----
 # Diagnostics
 # -----
+
 
 def log_traceback(logger_instance: logging.Logger | None = None) -> None:
     """Safely print stack traces to stderr if debug level is active."""

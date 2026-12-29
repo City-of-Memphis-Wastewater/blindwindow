@@ -43,8 +43,7 @@ def launch_blindwindow(
 
     if not pyhabitat.tkinter_is_available():
         logger.error(
-            "Cannot launch BlindWindow: Tkinter is not available "
-            "in this Python environment."
+            "Cannot launch BlindWindow: Tkinter is not available " "in this Python environment."
         )
         sys.exit(1)
 
@@ -102,6 +101,7 @@ def launch_blindwindow(
     def _heartbeat():
         logger.debug("[Heartbeat] Tkinter mainloop tick")
         root.after(3000, _heartbeat)
+
     root.after(3000, _heartbeat)
 
     try:
@@ -110,8 +110,6 @@ def launch_blindwindow(
         logger.info("BlindWindow closed via KeyboardInterrupt.")
     finally:
         stop_spool_listener()
-
-
 
 
 if __name__ == "__main__":

@@ -7,10 +7,11 @@ import logging
 import os
 import sys
 from pathlib import Path
+
 import pyhabitat
 import typer
-from typer.models import OptionInfo
 from rich.console import Console
+from typer.models import OptionInfo
 from typer_helptree import add_typer_helptree
 
 from ._version import __version__
@@ -106,11 +107,14 @@ add_typer_helptree(
 
 
 def gui_command_generic(
-    auto_close: int = typer.Option(0,
-   "--auto-close", "-c",
-   help = "Delay in milliseconds after which the GUI window will close (for automated testing). Use 0 to disable auto-closing.",
-   min=0)
-    )->None:
+    auto_close: int = typer.Option(
+        0,
+        "--auto-close",
+        "-c",
+        help="Delay in milliseconds after which the GUI window will close (for automated testing). Use 0 to disable auto-closing.",
+        min=0,
+    )
+) -> None:
     """
     Launch tkinter-based GUI.
     """
@@ -120,7 +124,9 @@ def gui_command_generic(
     def _gui_failure_msg():
         console_stderr.print("[bold red]GUI failed to launch[/bold red]")
         console_stderr.print("Use CLI instead.")
-        console_stderr.print(f"pyhabitat.tkinter_is_available() = {pyhabitat.tkinter_is_available()}")
+        console_stderr.print(
+            f"pyhabitat.tkinter_is_available() = {pyhabitat.tkinter_is_available()}"
+        )
         console_stderr.print(f"pyhabitat.on_termux() = {pyhabitat.on_termux()}")
 
     if isinstance(auto_close, OptionInfo):
@@ -138,14 +144,22 @@ def gui_command_generic(
         return
 
     from .gui import start_gui
-    start_gui(time_auto_close = assured_auto_close_value)
+
+    start_gui(time_auto_close=assured_auto_close_value)
+
 
 @app.command(name="blindwindow")
 @app.command(name="gui")
 def blindwindow_cmd(
     title: str = typer.Option("BlindWindow", "--title", "-t", help="Custom window title bar text."),
-    always_on_top: bool = typer.Option(False, "--always-on-top", "--ontop", help="Keep window floating above other windows."),
-    autoscroll: bool = typer.Option(True, "--autoscroll/--no-autoscroll", help="Automatically scroll to the newest stream input."),
+    always_on_top: bool = typer.Option(
+        False, "--always-on-top", "--ontop", help="Keep window floating above other windows."
+    ),
+    autoscroll: bool = typer.Option(
+        True,
+        "--autoscroll/--no-autoscroll",
+        help="Automatically scroll to the newest stream input.",
+    ),
 ) -> None:
     """
     Launch BlindWindow to capture stdout/stderr in a GUI window.
@@ -160,5 +174,7 @@ def blindwindow_cmd(
         always_on_top=always_on_top,
         autoscroll=autoscroll,
     )
+
+
 if __name__ == "__main__":
     app()
