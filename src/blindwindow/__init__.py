@@ -6,7 +6,8 @@ import os
 
 from . import core  # Explicitly expose core subpackage
 from ._version import __version__
-#from .core import *  # Import all public symbols from core
+
+# from .core import *  # Import all public symbols from core
 
 # 1. Clean public-facing mapping
 __all__ = [
