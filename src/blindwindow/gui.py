@@ -6,7 +6,6 @@ from __future__ import annotations
 
 import ctypes
 import logging
-import sys
 import tkinter as tk
 from importlib.resources import files
 from tkinter import messagebox, ttk
@@ -199,7 +198,8 @@ def start_gui(time_auto_close=None) -> None:
     logger.debug("Starting %s", APP_NAME)
 
     try:
-        app = GuiApp(root)
+        #app = GuiApp(root)
+        GuiApp(root)
     except Exception:
         logger.exception("GUI startup failed")
         root.destroy()
