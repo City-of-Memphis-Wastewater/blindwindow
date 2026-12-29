@@ -201,7 +201,6 @@ name = "blindwindow"
 source = { editable = "." }
 dependencies = [
     { name = "dworshak-config" },
-    { name = "maxson-gui-utils" },
     { name = "pyhabitat" },
     { name = "typer", version = "0.23.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10'" },
     { name = "typer", version = "0.27.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
@@ -245,12 +244,11 @@ test = [
 [package.metadata]
 requires-dist = [
     { name = "dworshak-config", specifier = ">=0.2.8" },
-    { name = "maxson-gui-utils", specifier = ">=0.1.14" },
     { name = "maxson-gui-utils", marker = "extra == 'gui'", specifier = ">=0.1.4" },
     { name = "pyhabitat", specifier = ">=1.3.9" },
     { name = "typer", marker = "python_full_version < '3.10'", specifier = ">=0.22.0,<0.24.0" },
     { name = "typer", marker = "python_full_version >= '3.10'", specifier = ">=0.27.0" },
-    { name = "typer-helptree", specifier = ">=0.2.12" },
+    { name = "typer-helptree", specifier = ">=0.2.15" },
 ]
 provides-extras = ["gui"]
 
@@ -1129,11 +1127,11 @@ wheels = [
 
 [[package]]
 name = "pyhabitat"
-version = "1.3.12"
+version = "1.3.18"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/69/fd/3dc47ff603d4a6053a0b0b6f9af6463fe3f4bf016467815025fcf268f991/pyhabitat-1.3.12.tar.gz", hash = "sha256:31af7acfe72e5918eb3ad83534794e909a55dca24f02fd1c52f937fd7179680f", size = 40096, upload-time = "2026-09-14T18:38:28.457Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/76/dd/39056f83d950521a2d03e68bbef308b897f88cee80900f551096fdeec1da/pyhabitat-1.3.18.tar.gz", hash = "sha256:7d8678f1db37274de3a63f9d15c97a9b25be0f266cff4142f3b5d0059308ddfb", size = 40861, upload-time = "2026-12-27T06:07:42.831Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/4e/f1/98b0713ae93b160e958ecdd09bbcca607200ac1e563dd4eb6a7b937f5851/pyhabitat-1.3.12-py3-none-any.whl", hash = "sha256:5be55e45f718ddb9c10f07494f8d60691776975f2bdfa38602cda97b5f888c71", size = 42355, upload-time = "2026-09-14T18:38:27.129Z" },
+    { url = "https://files.pythonhosted.org/packages/2b/96/77faa420d51faf8025c7d0c8fe5859acd6975a45fe40ce373822f96a2190/pyhabitat-1.3.18-py3-none-any.whl", hash = "sha256:67e222bc1110b745e0316b25ccc089122ecaee466359b6d92c4a74f4fcf0d209", size = 43555, upload-time = "2026-12-27T06:07:41.317Z" },
 ]
 
 [[package]]
@@ -1476,7 +1474,7 @@ wheels = [
 
 [[package]]
 name = "typer-helptree"
-version = "0.2.12"
+version = "0.2.15"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click", version = "8.1.8", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10'" },
@@ -1486,9 +1484,9 @@ dependencies = [
     { name = "typer", version = "0.23.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10'" },
     { name = "typer", version = "0.27.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/a0/70/8a9e2da648f6a63d5ea140520557d9895e07b3246922322ce16e877e678c/typer_helptree-0.2.12.tar.gz", hash = "sha256:2677bd412f6c1a0481ccc1912a2e7968c57a1f8221801804bb4ac4de24b5c519", size = 12480, upload-time = "2026-08-04T23:24:35.125Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c9/7a/b67298eb38b122318138c90f5c47da445b5377f910b9be54e91516d3e653/typer_helptree-0.2.15.tar.gz", hash = "sha256:8feaadd1f0eeeb01471589b7841b3ed8891f4f4801003bfd284ebcccd93ccb79", size = 12627, upload-time = "2026-12-27T06:28:11.68Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/29/01/9c1452db9fa5504945cbce123dbd5f9e01ea10f6c7379210794df15eed3a/typer_helptree-0.2.12-py3-none-any.whl", hash = "sha256:b328673474234c4c60994a34e52091e1eb530efb533294cd916f0f4d88e5cd59", size = 14371, upload-time = "2026-08-04T23:24:33.869Z" },
+    { url = "https://files.pythonhosted.org/packages/43/87/54f97924f3c00bc67ac41916e867cc859082b76e2eb7fdfeea36460bab29/typer_helptree-0.2.15-py3-none-any.whl", hash = "sha256:35664a1aef5a272e7107c9259f2be08a6f843223c401cbd763cacbeae1125bbd", size = 14122, upload-time = "2026-12-27T06:28:10.543Z" },
 ]
 
 [[package]]
