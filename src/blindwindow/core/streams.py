@@ -10,7 +10,7 @@ from .ansi import strip_ansi
 from .registration import (
     dispatch_write,
     is_dispatch_suppressed,
-    suppress_stream_wrapper_dispatch,
+    #suppress_stream_wrapper_dispatch,
 )
 
 logger = logging.getLogger(__name__)

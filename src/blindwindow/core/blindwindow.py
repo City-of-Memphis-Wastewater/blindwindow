@@ -7,7 +7,6 @@ import queue
 import sys
 import threading
 
-import pyhabitat
 from maxson_gui_utils.textpane import TextPane
 
 from .ansi import strip_ansi

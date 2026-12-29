@@ -11,7 +11,7 @@ from tkinter import messagebox, ttk
 
 import pyhabitat
 from maxson_gui_utils.external_web_launch import launch_configured_website
-from maxson_gui_utils.tk_utils import center_window_on_primary
+#from maxson_gui_utils.tk_utils import center_window_on_primary
 
 from ._version import __version__
 from .context import APP_NAME, CONFIG_PATH, IMPORT_NAME
