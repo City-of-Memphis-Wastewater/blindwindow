@@ -6,7 +6,7 @@ import os
 
 from . import core  # Explicitly expose core subpackage
 from ._version import __version__
-from .core import *  # Import all public symbols from core
+#from .core import *  # Import all public symbols from core
 
 # 1. Clean public-facing mapping
 __all__ = [
@@ -25,6 +25,8 @@ def _check_easteregg_env() -> bool:
 
 # 2. Fully dynamic attribute routing
 def __getattr__(name: str):
+    if name in core.__all__:
+        return getattr(core, name)
 
     # Dynamic boolean evaluation for the breadcrumb attribute
     if name == "__gui_easteregg_enabled__":
