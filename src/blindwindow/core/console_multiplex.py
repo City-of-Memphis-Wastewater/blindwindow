@@ -5,10 +5,18 @@ from enum import Enum
 import sys
 from typing import Any, Tuple, Optional, Set, List
 
-class ConsoleMultiplex(str, Enum):
-    RICH = "rich"
-    BW = "blindwindow"
-    NONE = "none"
+RichConsole=None
+try:
+    from rich.console import Console as RichConsole
+except ImportError:
+    pass
+
+BlindwindowConsole=None
+try:
+    from blindwindow.core import Console as BlindwindowConsole
+except ImportError:
+    pass
+
 
 class DummyConsole:
     """Fallback console when neither Rich nor BlindWindow is present."""
@@ -18,6 +26,21 @@ class DummyConsole:
 
     def log(self, *args: Any, **kwargs: Any) -> None:
         self.print(*args, **kwargs)
+
+def _console_typing()->type:
+    if BlindwindowConsole:
+        return BlindwindowConsole
+    elif RichConsole:
+        return RichConsole
+    else:
+        return DummyConsole
+
+ConsoleTypeDynamic = _console_typing()
+
+class ConsoleMultiplex(str, Enum):
+    RICH = "rich"
+    BW = "blindwindow"
+    NONE = "none"
 
 def detect_available_consoles() -> List[ConsoleMultiplex]:
     available = []
@@ -68,7 +91,8 @@ def get_consoles(
     force: Optional[ConsoleMultiplex] = None,
     avoid: Optional[Set[ConsoleMultiplex]] = None,
     order: Optional[List[ConsoleMultiplex]] = None,
-) -> Tuple[Any, Any]:
+#) -> Tuple[Any, Any]:
+) -> tuple[ConsoleTypeDynamic,ConsoleTypeDynamic]:
     """
     Returns (console_stderr, console_stdout) based on installed packages
     and user preference flags.
